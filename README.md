@@ -17,18 +17,19 @@ It always starts in no mode. Two rising beeps mean fun mode, three rising beeps 
 
 ## Parts list
 
-| Part | Notes |
-|---|---|
-| LOLIN (WEMOS) D1 mini (ESP8266), USB-C | Microcontroller. In Arduino, select the "LOLIN(WEMOS) D1 R2 & mini" board |
-| MAX98357A I2S audio amplifier and 3 W speaker kit | Plays the sounds; comes with jumper wires |
-| [Adafruit Massive Arcade Button with LED, 100 mm red](https://www.adafruit.com/product/1185) | The big button, with a microswitch and a built-in LED |
-| 3 × AA battery holder | About 4.5 V with alkaline batteries |
-| 3 × AA alkaline batteries | Rechargeable NiMH cells give only about 3.6 V, which is marginal |
-| Jumper wires | For the button, its light and the battery |
-| Lever connectors or solder and heat-shrink tubing | For the two power splices |
-| USB-C data cable | For uploading code; some cables only charge |
-| 3D-printed enclosure | See below |
-| Small on/off switch (optional) | Mini toggle or round rocker, wired into the battery's red wire so the power can be turned off without opening the box |
+| Part | Where to buy | Notes |
+|---|---|---|
+| LOLIN (WEMOS) D1 mini (ESP8266), USB-C | [LOLIN D1 mini](https://www.wemos.cc/en/latest/d1/d1_mini.html), or search Amazon for "D1 mini ESP8266" | Microcontroller. In Arduino, select the "LOLIN(WEMOS) D1 R2 & mini" board |
+| MAX98357A I2S amplifier | [Adafruit 3006](https://www.adafruit.com/product/3006) | Plays the sounds. We used a MAX98357A and speaker kit from Amazon, which works the same |
+| 3 W, 4 Ω speaker | [Adafruit 3351](https://www.adafruit.com/product/3351) | |
+| Massive Arcade Button with LED, 100 mm red | [Adafruit 1185](https://www.adafruit.com/product/1185) | The big button, with a microswitch and a built-in LED |
+| 3 × AA battery holder with on/off switch | [Adafruit 3287](https://www.adafruit.com/product/3287) | About 4.5 V with alkaline batteries |
+| 3 × AA alkaline batteries | Any store | Rechargeable NiMH cells give only about 3.6 V, which is marginal |
+| Female/female jumper wires | [Adafruit 1950](https://www.adafruit.com/product/1950) | For the amp, the button, its light and the battery |
+| Mini panel-mount toggle switch (optional) | [Adafruit 3221](https://www.adafruit.com/product/3221) | Wired into the battery's red wire so the power can be turned off without opening the box. Use the middle terminal and one end terminal |
+| Lever connectors (such as Wago 221), or solder and heat-shrink tubing | Hardware store or Amazon | For the two power splices |
+| USB-C data cable | Any store | For uploading code; some cables only charge |
+| 3D-printed enclosure | See below | |
 
 ## Enclosure
 
@@ -36,7 +37,9 @@ The case is 3D printed from this model on Thingiverse: [thing:2831058](https://w
 
 ## Wiring
 
-Pin labels are the ones printed on the back of the D1 mini.
+![Wiring diagram](docs/wiring.svg)
+
+Pin labels are the ones printed on the back of the D1 mini. The big dots are splices, where wires are joined together.
 
 | From | D1 mini pin |
 |---|---|
@@ -74,12 +77,6 @@ python3 make_sounds.py
 ```
 
 The script trims leading silence, evens out the loudness and stores each clip as 8-bit mu-law at 16 kHz (16 KB per second). It stops with an error if the sounds won't fit in the board's program space, which holds about 47 seconds in total.
-
-## Practice sketches
-
-- [`Blink/`](Blink): blinks the built-in LED, slow then faster and faster
-- [`Tone/`](Tone): plays a four-note chime through the amp
-- [`HappyBirthday/`](HappyBirthday): plays "Happy Birthday", fading in and getting louder each time
 
 ## Sound credits
 
