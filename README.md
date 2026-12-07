@@ -1,8 +1,8 @@
 # Big Red No
 
-<a href="https://youtube.com/shorts/NwpPHJEKVsI"><img src="docs/video-thumbnail.jpg" alt="The finished button, glowing red in its black 3D-printed case. Click to watch the video on YouTube" width="320"></a>
+<a href="https://youtube.com/shorts/KX3SjuxZwEo"><img src="docs/video-thumbnail.jpg" alt="The finished button, glowing red in its black 3D-printed case. Click to watch the video on YouTube" width="320"></a>
 
-[Watch it in action on YouTube](https://youtube.com/shorts/NwpPHJEKVsI)
+[Watch it in action on YouTube](https://youtube.com/shorts/KX3SjuxZwEo)
 
 A big red arcade button that plays a random sound every time you press it. It starts out saying "no" in a dozen different ways, and switches to fun meme sounds or "yes" sounds with a few quick taps.
 
