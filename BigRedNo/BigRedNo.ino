@@ -4,7 +4,7 @@
 //   Yes mode: a tap plays a random "yes" sound.
 //   2 quick taps switch between no and fun mode (or back to no mode from yes mode).
 //   4 quick taps switch to yes mode, or from yes mode back to no mode.
-// Never plays the same sound twice in a row. The sounds live in sounds.h, made by make_sounds.py.
+// Never plays the same sound twice in a row. The sounds live in sounds.h, made by tools/make_sounds.py.
 //
 // The ESP8266's I2S pins are fixed: BCLK = 15, LRC = 2, DIN = RX.
 // Button: COM to pin 5, NO to pin 4. Pin 5 is held LOW to act as the button's ground.

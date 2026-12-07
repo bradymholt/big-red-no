@@ -1,8 +1,10 @@
-# No Button
+# Big Red No
 
 A big red arcade button that plays a random sound every time you press it. It starts out saying "no" in a dozen different ways, and switches to fun meme sounds or "yes" sounds with a few quick taps.
 
 Built with an ESP8266 D1 mini, a MAX98357A I2S amplifier and a small speaker, running on 3 AA batteries.
+
+![Wiring diagram](docs/wiring.svg)
 
 ## How to use it
 
@@ -37,9 +39,7 @@ The case is 3D printed from this model on Thingiverse: [thing:2831058](https://w
 
 ## Wiring
 
-![Wiring diagram](docs/wiring.svg)
-
-Pin labels are the ones printed on the back of the D1 mini. The big dots are splices, where wires are joined together.
+See the diagram at the top. Pin labels are the ones printed on the back of the D1 mini. The big dots are splices, where wires are joined together.
 
 | From | D1 mini pin |
 |---|---|
@@ -59,21 +59,20 @@ Never connect the battery to 3V3: that pin goes straight to the chip, which only
 
 ## Building and uploading
 
-The main project is in [`NoSound/`](NoSound). It needs the ESP8266 board package for Arduino and `arduino-cli`, which comes with the Arduino IDE.
+The Arduino sketch is in [`BigRedNo/`](BigRedNo). It needs the ESP8266 board package for Arduino and `arduino-cli`, which comes with the Arduino IDE.
 
 ```bash
-arduino-cli compile --upload --fqbn esp8266:esp8266:d1_mini -p /dev/cu.usbserial-210 NoSound
+arduino-cli compile --upload --fqbn esp8266:esp8266:d1_mini -p /dev/cu.usbserial-210 BigRedNo
 ```
 
 Find the port with `ls /dev/cu.usbserial-*`.
 
 ## Adding or removing sounds
 
-Sounds live in [`NoSound/audio/`](NoSound/audio) and are listed in [`NoSound/make_sounds.py`](NoSound/make_sounds.py), each with its mode (`no`, `fun` or `yes`). To change them, edit the list and rebuild `sounds.h` (needs Python 3 and ffmpeg):
+Sounds live in [`audio/`](audio) and are listed in [`tools/make_sounds.py`](tools/make_sounds.py), each with its mode (`no`, `fun` or `yes`). To change them, edit the list and rebuild `sounds.h` (needs Python 3 and ffmpeg):
 
 ```bash
-cd NoSound
-python3 make_sounds.py
+python3 tools/make_sounds.py
 ```
 
 The script trims leading silence, evens out the loudness and stores each clip as 8-bit mu-law at 16 kHz (16 KB per second). It stops with an error if the sounds won't fit in the board's program space, which holds about 47 seconds in total.

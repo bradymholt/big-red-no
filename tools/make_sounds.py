@@ -1,14 +1,17 @@
-"""Builds sounds.h from the audio clips listed below.
+"""Builds BigRedNo/sounds.h from the audio clips listed below.
 
-Run from this folder:  python3 make_sounds.py
+Run from anywhere:  python3 tools/make_sounds.py
 Needs ffmpeg. Each clip is trimmed of leading silence, evened out in loudness, and stored as
 8-bit mu-law at 16000 samples per second (16 KB per second of sound). Mu-law packs each sample
 into one byte, spending more of its precision on quiet sounds, the way telephones do.
 """
+import os
 import re
 import struct
 import subprocess
 import sys
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 SAMPLE_RATE = 16000
 SOUND_BUDGET = 760_000  # bytes of program space for sounds; the code itself needs the rest
@@ -84,8 +87,8 @@ def write_group(f, group, table_name):
 
 
 total = 0
-with open("sounds.h", "w") as f:
-    f.write("// Made by make_sounds.py; edit that file and rerun it instead of editing this one.\n")
+with open("BigRedNo/sounds.h", "w") as f:
+    f.write("// Made by tools/make_sounds.py; edit that file and rerun it instead of editing this one.\n")
     f.write("#pragma once\n#include <Arduino.h>\n\n")
     f.write(f"const int SOUND_SAMPLE_RATE = {SAMPLE_RATE};\n\n")
     f.write("// Turns each stored mu-law byte back into a 16-bit sample.\n")

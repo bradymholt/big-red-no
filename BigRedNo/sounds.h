@@ -1,4 +1,4 @@
-// Made by make_sounds.py; edit that file and rerun it instead of editing this one.
+// Made by tools/make_sounds.py; edit that file and rerun it instead of editing this one.
 #pragma once
 #include <Arduino.h>
 
