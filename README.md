@@ -54,10 +54,9 @@ See the diagram at the top. Pin labels are the ones printed on the back of the D
 | Amp GND, battery − | GND (spliced together) |
 | Button COM | 5 |
 | Button NO | 4 |
-| Button light + | 14 |
-| Button light − | 12 |
+| Button light +, − | Battery + and − splices, so it lights whenever the power is on |
 
-Pins 5 and 12 are held LOW in code so they act as extra grounds for the button and its light, since the D1 mini has only one GND pin.
+Pin 5 is held LOW in code so it acts as a ground for the button, since the D1 mini has only one GND pin.
 
 Never connect the battery to 3V3: that pin goes straight to the chip, which only handles 3.6 V. Don't connect the battery and USB at the same time.
 
