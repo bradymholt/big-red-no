@@ -15,13 +15,24 @@ Built with an ESP8266 D1 mini, a MAX98357A I2S amplifier and a small speaker, ru
 
 It always starts in no mode. Two rising beeps mean fun mode, three rising beeps mean yes mode, and two falling beeps mean no mode. The same sound never plays twice in a row.
 
-## Parts
+## Parts list
 
-- LOLIN (WEMOS) D1 mini (ESP8266)
-- MAX98357A I2S amplifier with a 3 W speaker
-- Adafruit Massive Arcade Button with LED (100 mm)
-- 3 × AA battery pack
-- Jumper wires
+| Part | Notes |
+|---|---|
+| LOLIN (WEMOS) D1 mini (ESP8266), USB-C | Microcontroller. In Arduino, select the "LOLIN(WEMOS) D1 R2 & mini" board |
+| MAX98357A I2S audio amplifier and 3 W speaker kit | Plays the sounds; comes with jumper wires |
+| [Adafruit Massive Arcade Button with LED, 100 mm red](https://www.adafruit.com/product/1185) | The big button, with a microswitch and a built-in LED |
+| 3 × AA battery holder | About 4.5 V with alkaline batteries |
+| 3 × AA alkaline batteries | Rechargeable NiMH cells give only about 3.6 V, which is marginal |
+| Jumper wires | For the button, its light and the battery |
+| Lever connectors or solder and heat-shrink tubing | For the two power splices |
+| USB-C data cable | For uploading code; some cables only charge |
+| 3D-printed enclosure | See below |
+| Small on/off switch (optional) | Mini toggle or round rocker, wired into the battery's red wire so the power can be turned off without opening the box |
+
+## Enclosure
+
+The case is 3D printed from this model on Thingiverse: [thing:2831058](https://www.thingiverse.com/thing:2831058). The bottom attaches with 2 screws.
 
 ## Wiring
 
