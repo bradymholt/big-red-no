@@ -1,5 +1,7 @@
 # Big Red No
 
+<img src="docs/photo.jpg" alt="The finished button, glowing red in its black 3D-printed case" width="320">
+
 A big red arcade button that plays a random sound every time you press it. It starts out saying "no" in a dozen different ways, and switches to fun meme sounds or "yes" sounds with a few quick taps.
 
 Built with an ESP8266 D1 mini, a MAX98357A I2S amplifier and a small speaker, running on 3 AA batteries.
