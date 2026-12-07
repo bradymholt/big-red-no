@@ -8,7 +8,7 @@
 //
 // The ESP8266's I2S pins are fixed: BCLK = 15, LRC = 2, DIN = RX.
 // Button: COM to pin 5, NO to pin 4. Pin 5 is held LOW to act as the button's ground.
-// Button light: + to pin 14, - to pin 12. Pin 12 is held LOW to act as the light's ground.
+// The button light is wired straight to the battery, so it's on whenever the power is.
 #include <ESP8266WiFi.h>
 #include <core_esp8266_i2s.h>
 #include "sounds.h"
@@ -19,8 +19,6 @@ const int DOUBLE_TAP_MS = 350;     // each quick tap must come this soon after t
 const int DEBOUNCE_MS = 30;        // ignore the switch's contact bounce after letting go
 const int BUTTON_PIN = 4;
 const int BUTTON_GROUND_PIN = 5;
-const int LIGHT_PIN = 14;
-const int LIGHT_GROUND_PIN = 12;
 
 struct SoundGroup {
   const Sound *sounds;
@@ -124,11 +122,6 @@ void setup() {
   pinMode(BUTTON_GROUND_PIN, OUTPUT);
   digitalWrite(BUTTON_GROUND_PIN, LOW);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
-
-  pinMode(LIGHT_GROUND_PIN, OUTPUT);
-  digitalWrite(LIGHT_GROUND_PIN, LOW);
-  pinMode(LIGHT_PIN, OUTPUT);
-  digitalWrite(LIGHT_PIN, HIGH);
 
   i2s_begin();
   i2s_set_rate(SAMPLE_RATE);
