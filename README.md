@@ -1,6 +1,6 @@
 # Big Red No
 
-<img src="docs/photo.jpg" alt="The finished button, glowing red in its black 3D-printed case" width="320">
+<a href="https://youtube.com/shorts/duHUrGEI6II"><img src="docs/video-thumbnail.jpg" alt="The finished button, glowing red in its black 3D-printed case. Click to watch the video on YouTube" width="320"></a>
 
 [Watch it in action on YouTube](https://youtube.com/shorts/duHUrGEI6II)
 
